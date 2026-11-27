@@ -7,7 +7,8 @@ import { FormularioPublicacion } from './components/formulario-publicacion/formu
 import { MisPublicaciones } from './components/mis-publicaciones/mis-publicaciones';
 import { MisSolicitudes } from './components/mis-solicitudes/mis-solicitudes';
 import { Entregas } from './components/entregas/entregas';
-import { authGuard } from './guards/auth-guard';
+import { AdminUsuarios } from './components/admin-usuarios/admin-usuarios';
+import { authGuard, adminGuard } from './guards/auth-guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'publicaciones', pathMatch: 'full' },
@@ -19,5 +20,6 @@ export const routes: Routes = [
   { path: 'mis-publicaciones', component: MisPublicaciones, canActivate: [authGuard] },
   { path: 'mis-solicitudes', component: MisSolicitudes, canActivate: [authGuard] },
   { path: 'entregas', component: Entregas, canActivate: [authGuard] },
+  { path: 'admin/usuarios', component: AdminUsuarios, canActivate: [authGuard, adminGuard] },
   { path: '**', redirectTo: 'publicaciones' }
 ];
