@@ -1,0 +1,50 @@
+<section class="contenedor">
+
+  <div class="encabezado">
+    <h2>Entregas e intercambios</h2>
+  </div>
+
+  @if (aviso) { <p class="exito">{{ aviso }}</p> }
+  @if (avisoError) { <p class="error">{{ avisoError }}</p> }
+
+  @if (cargando) {
+    <p class="info">Cargando entregas...</p>
+  }
+
+  @if (error) {
+    <div class="error">
+      <p>{{ error }}</p>
+      <button type="button" (click)="cargarEntregas()">Reintentar</button>
+    </div>
+  }
+
+  @if (!cargando && !error) {
+    <div class="grilla">
+      @for (entrega of entregas; track entrega.id) {
+        <article class="tarjeta">
+          <div>
+            <span [class]="'etiqueta ' + entrega.estado">Entrega {{ entrega.estado }}</span>
+            <span [class]="'etiqueta ' + entrega.estadoPublicacion">Publicación {{ entrega.estadoPublicacion }}</span>
+          </div>
+
+          <h3>{{ entrega.titulo }}</h3>
+          <p><strong>Propietario:</strong> {{ entrega.propietario }}</p>
+          <p><strong>Receptor:</strong> {{ entrega.receptor }}</p>
+          <p class="detalle">Acuerdo: {{ entrega.fechaAcuerdo | date: 'dd/MM/yyyy HH:mm' }}</p>
+          @if (entrega.fechaEntrega) {
+            <p class="detalle">Entregado: {{ entrega.fechaEntrega | date: 'dd/MM/yyyy HH:mm' }}</p>
+          }
+
+          @if (entrega.estado === 'PENDIENTE' && esPropietario(entrega)) {
+            <div class="acciones">
+              <button type="button" (click)="completar(entrega)">Confirmar entrega</button>
+            </div>
+          }
+        </article>
+      } @empty {
+        <p class="info">No tiene entregas registradas.</p>
+      }
+    </div>
+  }
+
+</section>

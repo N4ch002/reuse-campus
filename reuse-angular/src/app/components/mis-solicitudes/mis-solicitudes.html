@@ -1,0 +1,54 @@
+<section class="contenedor">
+
+  <div class="encabezado">
+    <h2>Mis solicitudes</h2>
+  </div>
+
+  @if (aviso) { <p class="exito">{{ aviso }}</p> }
+  @if (avisoError) { <p class="error">{{ avisoError }}</p> }
+
+  @if (cargando) {
+    <p class="info">Cargando solicitudes...</p>
+  }
+
+  @if (error) {
+    <div class="error">
+      <p>{{ error }}</p>
+      <button type="button" (click)="cargarSolicitudes()">Reintentar</button>
+    </div>
+  }
+
+  @if (!cargando && !error) {
+    <table>
+      <thead>
+        <tr>
+          <th>Publicación</th>
+          <th>Propietario</th>
+          <th>Mensaje</th>
+          <th>Fecha</th>
+          <th>Estado</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (solicitud of solicitudes; track solicitud.id) {
+          <tr>
+            <td>{{ solicitud.titulo }}</td>
+            <td>{{ solicitud.propietario }}</td>
+            <td>{{ solicitud.mensaje }}</td>
+            <td>{{ solicitud.fechaSolicitud | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td><span [class]="'etiqueta ' + solicitud.estado">{{ solicitud.estado }}</span></td>
+            <td>
+              @if (solicitud.estado === 'PENDIENTE') {
+                <button type="button" class="peligro" (click)="cancelar(solicitud)">Cancelar</button>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="6">Aún no ha realizado solicitudes.</td></tr>
+        }
+      </tbody>
+    </table>
+  }
+
+</section>

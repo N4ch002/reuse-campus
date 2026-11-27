@@ -10,6 +10,9 @@
       <option value="CANCELADA">Canceladas</option>
     </select>
   </div>
+  @if (aviso) { <p class="exito">{{ aviso }}</p> }
+
+  @if (avisoError) { <p class="error">{{ avisoError }}</p> }
 
   @if (cargando) {
     <p class="info">Cargando publicaciones...</p>
@@ -38,6 +41,23 @@
             Publicado por {{ publicacion.propietario }} ·
             {{ publicacion.fechaPublicacion | date: 'dd/MM/yyyy HH:mm' }}
           </p>
+          @if (puedeSolicitar(publicacion)) {
+            @if (publicacionSeleccionada === publicacion.id) {
+              <textarea rows="3" placeholder="Escriba un mensaje para el propietario"
+                [formControl]="mensajeSolicitud"></textarea>
+              @if (mensajeSolicitud.invalid && mensajeSolicitud.touched) {
+                <small>El mensaje debe tener al menos 5 caracteres.</small>
+              }
+              <div class="acciones">
+                <button type="button" (click)="enviarSolicitud(publicacion.id)">Enviar solicitud</button>
+                <button type="button" class="secundario" (click)="publicacionSeleccionada = null">Cancelar</button>
+              </div>
+            } @else {
+              <div class="acciones">
+                <button type="button" (click)="abrirSolicitud(publicacion.id)">Solicitar</button>
+              </div>
+            }
+          }
         </article>
       } @empty {
         <p class="info">No hay publicaciones para mostrar.</p>

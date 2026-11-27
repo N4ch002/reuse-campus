@@ -1,0 +1,70 @@
+<section class="contenedor">
+
+  <div class="encabezado">
+    <h2>Mis publicaciones</h2>
+    <a class="boton" routerLink="/nueva-publicacion">Nueva publicación</a>
+  </div>
+
+  @if (aviso) { <p class="exito">{{ aviso }}</p> }
+  @if (avisoError) { <p class="error">{{ avisoError }}</p> }
+
+  @if (cargando) {
+    <p class="info">Cargando...</p>
+  }
+
+  @if (error) {
+    <div class="error">
+      <p>{{ error }}</p>
+      <button type="button" (click)="cargarDatos()">Reintentar</button>
+    </div>
+  }
+
+  @if (!cargando && !error) {
+    <div class="grilla">
+      @for (publicacion of publicaciones; track publicacion.id) {
+        <article class="tarjeta">
+          <div>
+            <span [class]="'etiqueta ' + publicacion.estado">{{ publicacion.estado }}</span>
+            <span class="etiqueta">{{ publicacion.modalidad }}</span>
+          </div>
+
+          <h3>{{ publicacion.titulo }}</h3>
+          <p class="detalle">
+            {{ publicacion.categoria }} · {{ publicacion.fechaPublicacion | date: 'dd/MM/yyyy' }} ·
+            {{ publicacion.solicitudesPendientes }} solicitud(es) pendiente(s)
+          </p>
+
+          <h4>Solicitudes recibidas</h4>
+          @for (solicitud of solicitudesDe(publicacion.id); track solicitud.id) {
+            <div class="solicitud">
+              <p>
+                <strong>{{ solicitud.solicitante }}</strong>
+                <span [class]="'etiqueta ' + solicitud.estado">{{ solicitud.estado }}</span>
+              </p>
+              <p>"{{ solicitud.mensaje }}"</p>
+
+              @if (solicitud.estado === 'PENDIENTE' && publicacion.estado === 'DISPONIBLE') {
+                <div class="acciones">
+                  <button type="button" (click)="aceptar(solicitud)">Aceptar</button>
+                  <button type="button" class="peligro" (click)="rechazar(solicitud)">Rechazar</button>
+                </div>
+              }
+            </div>
+          } @empty {
+            <p class="info">Aún no tiene solicitudes.</p>
+          }
+
+          @if (publicacion.estado === 'DISPONIBLE') {
+            <div class="acciones">
+              <a class="boton secundario" [routerLink]="['/editar-publicacion', publicacion.id]">Editar</a>
+              <button type="button" class="peligro" (click)="cancelarPublicacion(publicacion)">Cancelar publicación</button>
+            </div>
+          }
+        </article>
+      } @empty {
+        <p class="info">Todavía no ha publicado artículos.</p>
+      }
+    </div>
+  }
+
+</section>

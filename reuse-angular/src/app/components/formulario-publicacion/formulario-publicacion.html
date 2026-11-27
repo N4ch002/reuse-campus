@@ -1,0 +1,50 @@
+<section class="formulario">
+  <h2>{{ idPublicacion ? 'Editar publicación' : 'Nueva publicación' }}</h2>
+
+  <form [formGroup]="formulario" (ngSubmit)="guardar()">
+    <div class="campo">
+      <label for="titulo">Título</label>
+      <input id="titulo" type="text" formControlName="titulo">
+      @if (formulario.controls.titulo.invalid && formulario.controls.titulo.touched) {
+        <small>El título debe tener entre 3 y 120 caracteres.</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="descripcion">Descripción</label>
+      <textarea id="descripcion" rows="4" formControlName="descripcion"></textarea>
+      @if (formulario.controls.descripcion.invalid && formulario.controls.descripcion.touched) {
+        <small>La descripción debe tener al menos 10 caracteres.</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="categoria">Categoría</label>
+      <select id="categoria" formControlName="categoria">
+        <option value="">Seleccione una categoría</option>
+        @for (categoria of categorias; track categoria) {
+          <option [value]="categoria">{{ categoria }}</option>
+        }
+      </select>
+      @if (formulario.controls.categoria.invalid && formulario.controls.categoria.touched) {
+        <small>Seleccione una categoría.</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="modalidad">Modalidad</label>
+      <select id="modalidad" formControlName="modalidad">
+        <option value="DONACION">Donación</option>
+        <option value="INTERCAMBIO">Intercambio</option>
+      </select>
+    </div>
+
+    <div class="acciones">
+      <button type="submit">{{ idPublicacion ? 'Guardar cambios' : 'Publicar' }}</button>
+      <a class="boton secundario" routerLink="/mis-publicaciones">Volver</a>
+    </div>
+  </form>
+
+  @if (mensaje) { <p class="exito">{{ mensaje }}</p> }
+  @if (error) { <p class="error">{{ error }}</p> }
+</section>
