@@ -1,0 +1,48 @@
+<section class="contenedor">
+
+  <div class="encabezado">
+    <h2>Publicaciones</h2>
+    <select [formControl]="filtroEstado">
+      <option value="">Todos los estados</option>
+      <option value="DISPONIBLE">Disponibles</option>
+      <option value="RESERVADA">Reservadas</option>
+      <option value="ENTREGADA">Entregadas</option>
+      <option value="CANCELADA">Canceladas</option>
+    </select>
+  </div>
+
+  @if (cargando) {
+    <p class="info">Cargando publicaciones...</p>
+  }
+
+  @if (error) {
+    <div class="error">
+      <p>{{ error }}</p>
+      <button type="button" (click)="cargarPublicaciones()">Reintentar</button>
+    </div>
+  }
+
+  @if (!cargando && !error) {
+    <div class="grilla">
+      @for (publicacion of publicaciones; track publicacion.id) {
+        <article class="tarjeta">
+          <div>
+            <span [class]="'etiqueta ' + publicacion.estado">{{ publicacion.estado }}</span>
+            <span class="etiqueta">{{ publicacion.modalidad }}</span>
+          </div>
+
+          <h3>{{ publicacion.titulo }}</h3>
+          <p>{{ publicacion.descripcion }}</p>
+          <p><strong>Categoría:</strong> {{ publicacion.categoria }}</p>
+          <p class="detalle">
+            Publicado por {{ publicacion.propietario }} ·
+            {{ publicacion.fechaPublicacion | date: 'dd/MM/yyyy HH:mm' }}
+          </p>
+        </article>
+      } @empty {
+        <p class="info">No hay publicaciones para mostrar.</p>
+      }
+    </div>
+  }
+
+</section>

@@ -1,0 +1,76 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f7f5;
+  color: #263238;
+}
+
+button, input, select, textarea { font: inherit; }
+
+.contenedor { max-width: 1100px; margin: 0 auto; }
+
+.encabezado {
+  display: flex; flex-wrap: wrap; justify-content: space-between;
+  align-items: center; gap: 12px; margin-bottom: 18px;
+}
+.encabezado h2 { margin: 0; color: #1b5e20; }
+
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.tarjeta {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 18px; background: white;
+  border: 1px solid #dde5df; border-radius: 10px;
+}
+.tarjeta h3 { margin: 0; color: #1b5e20; }
+.tarjeta p { margin: 0; }
+.detalle { font-size: 0.88rem; color: #607d8b; }
+
+/* Etiquetas de estado (la clase coincide con el estado) */
+.etiqueta {
+  display: inline-block; padding: 3px 10px; border-radius: 20px;
+  font-size: 0.78rem; font-weight: bold; background: #eceff1; color: #455a64;
+}
+.DISPONIBLE, .PENDIENTE { background: #e3f2fd; color: #1565c0; }
+.RESERVADA { background: #fff8e1; color: #a15c00; }
+.ENTREGADA, .ACEPTADA, .COMPLETADA, .ACTIVO { background: #e8f5e9; color: #2e7d32; }
+.CANCELADA, .RECHAZADA, .INACTIVO { background: #ffebee; color: #c62828; }
+
+/* Botones */
+.boton, button {
+  padding: 9px 14px; border: 0; border-radius: 6px;
+  background: #2e7d32; color: white; text-decoration: none; cursor: pointer;
+}
+.boton.secundario, button.secundario { background: #546e7a; }
+.boton.peligro, button.peligro { background: #c62828; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+.acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+
+/* Formularios */
+.formulario {
+  max-width: 560px; margin: 0 auto; padding: 24px;
+  background: white; border: 1px solid #dde5df; border-radius: 10px;
+}
+.formulario h2 { margin-top: 0; color: #1b5e20; }
+form { display: grid; gap: 12px; }
+.campo { display: grid; gap: 5px; }
+label { font-weight: bold; }
+input, select, textarea {
+  width: 100%; padding: 10px; border: 1px solid #cfd8dc; border-radius: 6px;
+}
+small { color: #c62828; }
+
+/* Mensajes */
+.exito { padding: 12px; border-radius: 6px; background: #e8f5e9; color: #2e7d32; font-weight: bold; }
+.error { padding: 12px; border-radius: 6px; background: #ffebee; color: #c62828; }
+.info { color: #607d8b; }
+
+table { width: 100%; border-collapse: collapse; background: white; }
+th, td { padding: 10px; border-bottom: 1px solid #e0e0e0; text-align: left; }
+th { background: #e8f5e9; }

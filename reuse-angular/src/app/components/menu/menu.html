@@ -1,0 +1,19 @@
+<nav class="menu">
+  @if (auth.usuario(); as usuario) {
+    <a routerLink="/publicaciones" routerLinkActive="activo">Publicaciones</a>
+    <a routerLink="/nueva-publicacion" routerLinkActive="activo">Publicar</a>
+    <a routerLink="/mis-publicaciones" routerLinkActive="activo">Mis publicaciones</a>
+    <a routerLink="/mis-solicitudes" routerLinkActive="activo">Mis solicitudes</a>
+    <a routerLink="/entregas" routerLinkActive="activo">Entregas</a>
+
+    @if (usuario.rol === 'ADMINISTRADOR') {
+      <a routerLink="/admin/usuarios" routerLinkActive="activo">Usuarios</a>
+    }
+
+    <span class="sesion">{{ usuario.nombre }} · {{ usuario.rol }}</span>
+    <button type="button" class="secundario" (click)="auth.cerrarSesion()">Cerrar sesión</button>
+  } @else {
+    <a routerLink="/login" routerLinkActive="activo">Iniciar sesión</a>
+    <a routerLink="/registro" routerLinkActive="activo">Registrarse</a>
+  }
+</nav>

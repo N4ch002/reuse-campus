@@ -1,0 +1,7 @@
+.menu {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: 18px; padding: 12px; background: white; border-bottom: 1px solid #dde5df;
+}
+.menu a { text-decoration: none; color: #263238; font-weight: bold; }
+.menu a.activo { color: #2e7d32; }
+.sesion { color: #607d8b; font-size: 0.9rem; }
